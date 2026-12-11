@@ -120,3 +120,4 @@ $env:HOTEL_TEST_PASS = Read-Host
 ```powershell
 python -m pytest pruebas -rs
 ```
+Autor: Rodrigo Montes De la cruz
