@@ -1,0 +1,29 @@
+# Dependencias de Hotel Posada Riscal (para ejecutar la aplicación).
+# Instalar con:  pip install -r requirements.txt
+# Para pruebas y compilar el .exe:  pip install -r requirements-dev.txt
+#
+# Versiones fijas: son las probadas y con las que se compila el ejecutable.
+# Antes de subir una, correr las pruebas y probar el .exe.
+
+# Interfaz gráfica
+PyQt5==5.15.10
+
+# Base de datos (MySQL 8.0)
+mysql-connector-python==9.2.0
+
+# Servidor interno
+Flask==3.1.0
+
+# Peticiones HTTP del cliente al servidor interno
+requests==2.32.3
+
+# Fichas de entrada en Word
+python-docx==1.2.0
+docxtpl==0.20.0
+
+# Gráficas (sección Análisis)
+matplotlib==3.9.2
+numpy==2.1.2
+
+# Lectura de fechas en el formulario de modificación
+python-dateutil==2.9.0.post0

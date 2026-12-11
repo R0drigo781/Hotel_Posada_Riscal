@@ -1,0 +1,33 @@
+; Configuracion local de Hotel Posada Riscal
+; Copia este archivo como config.ini junto a HotelPosadaRiscal.exe (o en la
+; carpeta del proyecto) y llena los valores. La aplicacion tambien crea un
+; config.ini vacio la primera vez que se abre.
+; config.ini NO se sube a git: guardalo solo en la computadora del hotel.
+
+[seguridad]
+; PIN que se pide para cambiar los precios de las habitaciones.
+; Mientras este vacio no se podran cambiar precios.
+admin_pin =
+
+[base_datos]
+host = 127.0.0.1
+puerto = 3306
+nombre = hotel_posada_riscal
+
+[respaldo]
+; La aplicacion respalda la base sola: al iniciar sesion y cada hora revisa si
+; ya existe el respaldo del dia (uno por dia, con el usuario que inicio sesion).
+; automatico = no lo desactiva.
+automatico = si
+; Cuantos respaldos automaticos (dias) se conservan; los mas viejos se borran.
+copias = 30
+; Carpeta de los respaldos. Vacia = Documentos\Hotel Posada Riscal\Respaldos.
+; No uses la carpeta del programa: se borra al volver a compilar.
+; Conviene una carpeta que se sincronice con la nube o un disco externo.
+carpeta =
+; Ruta de mysqldump.exe si no se encuentra sola (p. ej. C:/AppServ/MySQL/bin/mysqldump.exe)
+mysqldump =
+; Solo para el respaldo manual (python -m utils.backup_db). Si la contrasena
+; se deja vacia, el script la pide al ejecutarse.
+usuario = root
+contrasena =

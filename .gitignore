@@ -1,0 +1,32 @@
+# Archivos generados al compilar o ejecutar
+build/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Entornos virtuales y editor
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Datos locales o sensibles: nunca subirlos al repositorio
+*.log
+*.log.*
+config.ini
+.env
+.env.*
+Ficha de entrada/
+
+# Respaldos de la base (datos de huéspedes): se ignora cualquier .sql
+# menos la estructura, que no lleva datos
+Respaldos/
+*.sql
+*.sql.*
+!base_datos/esquema.sql
+
+# Solo para uso local: no se publican
+CLAUDE.md
+rellenar/
+pruebas/demo_entradas.py

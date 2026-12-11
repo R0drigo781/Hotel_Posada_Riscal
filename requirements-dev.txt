@@ -1,0 +1,11 @@
+# Herramientas de desarrollo: pruebas y compilación del ejecutable.
+# Instalar con:  pip install -r requirements-dev.txt
+-r requirements.txt
+
+# Pruebas:  python -m pytest pruebas -m "not servidor"
+pytest==9.0.3
+pytest-qt==4.5.0
+
+# Compilar:  python -m PyInstaller HotelPosadaRiscal.spec --clean --noconfirm
+pyinstaller==6.13.0
+pyinstaller-hooks-contrib==2025.4
