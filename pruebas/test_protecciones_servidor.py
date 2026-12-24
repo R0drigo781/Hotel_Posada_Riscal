@@ -13,6 +13,7 @@ from decimal import Decimal
 import pytest
 
 import server
+from servidor import conexiones
 from utils import backup_db
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -105,8 +106,8 @@ def base(monkeypatch):
     def conexion(*_args):
         yield ConexionFalsa(b)
 
-    monkeypatch.setattr(server, "conexion_sesion", conexion)
-    monkeypatch.setattr(server, "conexion_usuario", conexion)
+    monkeypatch.setattr(conexiones, "conexion_sesion", conexion)
+    monkeypatch.setattr(conexiones, "conexion_usuario", conexion)
     return b
 
 
