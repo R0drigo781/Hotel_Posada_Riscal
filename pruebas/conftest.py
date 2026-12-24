@@ -32,7 +32,7 @@ os.environ.setdefault("HOTEL_RESPALDO_AUTO", "no")
 
 from pruebas.config import BASE_PRUEBAS, BASE_REAL, SERVER_URL, TEST_PASS, TEST_USER  # noqa: E402
 
-# server.py lee el nombre de la base al importarse: se fija aquí, antes de que
+# servidor/conexiones.py lee el nombre de la base al importarse: se fija aquí, antes de que
 # cualquier prueba lo importe, para que el servidor de pruebas nunca apunte a
 # la base real.
 os.environ["HOTEL_DB_NOMBRE"] = BASE_PRUEBAS
@@ -114,7 +114,7 @@ def servidor_activo():
     from werkzeug.serving import make_server
 
     if server.DB_NOMBRE != BASE_PRUEBAS:
-        pytest.exit(f"server.py apunta a '{server.DB_NOMBRE}' y no a la base de pruebas; "
+        pytest.exit(f"El servidor apunta a '{server.DB_NOMBRE}' y no a la base de pruebas; "
                     "no se corre nada para no tocar la base real.", returncode=3)
     try:
         mysql.connector.connect(**server.get_config(TEST_USER, TEST_PASS)).close()

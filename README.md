@@ -45,7 +45,9 @@ La interfaz y la API corren en el mismo programa, que se distribuye como ejecuta
 | Ruta | Contenido |
 |---|---|
 | `launcher.py` | Punto de entrada: arranca la API y abre la ventana |
-| `server.py` | API: validaciones, cobros y consultas |
+| `server.py` | Crea la API y registra las rutas |
+| `servidor/` | Conexiones, validaciones y consultas que comparten las rutas |
+| `servidor/rutas/` | Rutas de la API por sección: entradas, salidas, reportes, modificaciones, análisis y general |
 | `ui/`, `dialogos/`, `hilos/` | Pantallas, ventanas emergentes y tareas en segundo plano |
 | `utils/` | Configuración, respaldos, fechas, conexión y log |
 | `base_datos/esquema.sql` | Estructura de la base, sin datos |
