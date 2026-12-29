@@ -246,6 +246,28 @@ class TestModificarReservacion:
         assert not base.ejecutadas("update") and base.commits == 0
 
 
+class TestOrdenDeLosPagos:
+    """El trigger de registro_pagos lee el depósito de la reservación, así que
+    éste debe estar actualizado antes de insertar el pago."""
+    def _orden(self, base):
+        return [sql.lower().split()[0] for sql, _ in base.consultas
+                if sql.lower().startswith(("update reservaciones", "insert into registro_pagos"))]
+
+    def test_abono(self, base, cliente):
+        r = cliente.post('/api/registrar_abono', json={'username': 'u', 'password': 'p',
+                                                       'Id_reservacion': 10, 'abono': 700})
+        assert r.status_code == 200 and base.commits == 1
+        assert self._orden(base) == ["update", "insert"]
+
+    def test_modificar(self, base, cliente):
+        r = cliente.put('/api/modificar_reservacion', json={
+            'username': 'u', 'password': 'p', 'Id_reservacion': 10, 'Num_habitacion': 5,
+            'Fecha_entrada': '2026-12-01', 'Fecha_salida': '2026-12-03', 'Deposito': 300,
+            'Numero_adultos': 2, 'Numero_ninos': 0, 'Cantidad_toallas': 2, 'Observaciones': ''})
+        assert r.status_code == 200 and base.commits == 1
+        assert self._orden(base) == ["update", "insert"]
+
+
 class TestAbonoNumeroInvalido:
     def test_abono_nan_da_error_claro(self, base, cliente):
         r = cliente.post('/api/registrar_abono', json={'username': 'u', 'password': 'p',

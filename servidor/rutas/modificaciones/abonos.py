@@ -31,15 +31,17 @@ def registrar_abono():
                     f"El abono (${abono:,.2f}) es mayor que el saldo pendiente (${max(saldo, 0):,.2f})."
                 )), 400
 
-            cursor.execute("""
-                INSERT INTO Registro_Pagos (Id_reservacion, Deposito, Fecha_pago)
-                VALUES (%s, %s, CURDATE())
-            """, (data.get("Id_reservacion"), abono))
+            # Primero el depósito y después el pago: el trigger de registro_pagos
+            # calcula Monto_Restante con el depósito ya actualizado.
             cursor.execute("""
                 UPDATE Reservaciones
                 SET Deposito = Deposito + %s
                 WHERE Id_reservacion = %s
             """, (abono, data.get("Id_reservacion")))
+            cursor.execute("""
+                INSERT INTO Registro_Pagos (Id_reservacion, Deposito, Fecha_pago)
+                VALUES (%s, %s, CURDATE())
+            """, (data.get("Id_reservacion"), abono))
             conn.commit()
             cursor.close()
         return jsonify(success=True, message="Abono registrado correctamente.")

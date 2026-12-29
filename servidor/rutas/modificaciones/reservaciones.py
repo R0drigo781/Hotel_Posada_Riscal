@@ -208,6 +208,7 @@ def modificar_reservacion():
             ))
 
             # Si el depósito cambió, queda constancia en el registro de pagos.
+            # Va después del UPDATE: el trigger lee el costo y el depósito nuevos.
             diferencia = deposito_nuevo - Decimal(actual['Deposito'])
             if diferencia != 0:
                 cursor.execute(

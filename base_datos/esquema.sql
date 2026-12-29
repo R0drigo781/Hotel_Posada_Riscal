@@ -225,11 +225,11 @@ CREATE TABLE `registro_pagos` (
 /*!50003 SET sql_mode              = '' */ ;
 DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER `After_Insert_RegistroPagos` BEFORE INSERT ON `registro_pagos` FOR EACH ROW BEGIN
-    DECLARE v_CostoTotal DECIMAL(10,2);
-    SELECT Costo_total INTO v_CostoTotal 
-    FROM Reservaciones 
+    DECLARE v_Saldo DECIMAL(10,2);
+    SELECT Costo_total - Deposito INTO v_Saldo
+    FROM Reservaciones
     WHERE Id_reservacion = NEW.Id_reservacion;
-    SET NEW.Monto_Restante = v_CostoTotal - NEW.Deposito;
+    SET NEW.Monto_Restante = v_Saldo;
 END */;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
